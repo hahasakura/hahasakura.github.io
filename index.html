@@ -23,9 +23,8 @@ const profile = {
   focus: "我喜欢从日常使用工具时遇到的小问题里找灵感。比如，假设 AI 改了十处代码，我只想保留其中三处，能不能像审阅代码那样逐条勾选？这就是 Review 的由来。",
   focusEn: "I get ideas from small frustrations with the tools I use. If AI suggests ten edits and I only want three, could I pick them one by one, as I would in a code review? That's the idea behind Review.",
   tools: [],
-  // 复制或删除下方项目即可增减数量。电脑端 3 项起循环排列，手机端 4 项起可左右滑动。
-  projects: [
-    {
+  // 问易从独立入口打开，不占用项目卡片。
+  wenyi: {
       title: "问易", titleEn: "Wenyi", subtitle: "AI 易经解卦", subtitleEn: "AI & I Ching", cover: "wenyi.svg",
       kind: "交互原型", kindEn: "Interactive prototype", interactive: "wenyi",
       description: "以三枚铜钱起卦，读懂卦象的变化。",
@@ -34,7 +33,9 @@ const profile = {
       detailEn: "Think of a question. Six virtual tosses of three coins build a hexagram from the bottom up, right on your device.",
       reference: "https://github.com/dao-ai/bagua", credit: "dao-ai/bagua",
       stack: [], source: "", demo: ""
-    },
+  },
+  // 复制或删除下方项目即可增减数量。电脑端 3 项起循环排列，手机端 4 项起可左右滑动。
+  projects: [
     {
       title: "Trace", subtitle: "文档问答", subtitleEn: "Document Q&A", cover: "trace.svg",
       kind: "项目构想", kindEn: "Concept",
@@ -428,6 +429,54 @@ dialog .surface,dialog .spread{border-radius:24px}
 .yi-note{font-size:16px;line-height:1.65}
 .yi-fallback{width:100%;height:98px;font:inherit;font-size:14px;line-height:1.6;border:1px solid var(--line);background:var(--pane);color:inherit;border-radius:9px;padding:8px;margin-top:8px}
 .yi-lines path{transform-box:fill-box;transform-origin:center}
+/* The hanging I Ching charm sits in the margin beside the desk illustration. */
+#wenyi-launch{
+ --size:clamp(50px,3.9vw,64px);
+ position:fixed;z-index:5;top:37%;right:max(10px,4.25vw - var(--size)*.5,50vw - 775px);
+ transform:translateY(-50%);width:var(--size);padding:0;
+ background:transparent;outline-offset:5px;cursor:pointer;touch-action:manipulation;border-radius:28px
+}
+.yi-charm{
+ display:flex;flex-direction:column;align-items:center;justify-content:center;gap:9px;
+ width:100%;height:calc(var(--size)*2.12);position:relative;
+ border-radius:32px 32px 15px 15px;border:1px solid #244437;
+ background:linear-gradient(150deg,#396853,#214c40 68%,#193e34);
+ color:#ffe0a0;box-shadow:0 6px 14px #2e291e27,0 1px 3px #251c1126,inset 0 1px 0 #f0f0bb66;
+ transition:transform .34s var(--ease-out),box-shadow .34s
+}
+.yi-charm::before{
+ content:"";position:absolute;inset:3px;border:1px solid #e5c78b9c;
+ border-radius:28px 28px 12px 12px;pointer-events:none
+}
+.yi-charm .yi-seal{width:55%;height:auto;aspect-ratio:1}
+.yi-label{writing-mode:vertical-rl;font:700 clamp(16px,1.25vw,21px)/1.1 var(--serif);letter-spacing:.16em;color:#fff2ce}
+.yi-label:lang(en){font-size:14px;letter-spacing:.025em}
+.yi-charm .yi-tassel{
+ position:absolute;top:calc(100% - 1px);left:30%;width:40%;height:auto;aspect-ratio:32/50;
+ transform-origin:50% 0;filter:drop-shadow(0 3px 3px #633e261c)
+}
+[data-theme="dark"] .yi-charm{border-color:#d6b67699;background:linear-gradient(150deg,#395b48,#14362d)}
+@media(min-width:960px) and (max-width:1180px){
+ #wenyi-launch{right:max(10px,3.75vw - var(--size)*.5)}
+}
+@media(hover:hover) and (prefers-reduced-motion:no-preference){
+ #wenyi-launch:is(:focus-visible,:hover) .yi-charm{transform:translateY(-4px);box-shadow:0 10px 22px #28281738}
+ #wenyi-launch:is(:focus-visible,:hover) .yi-tassel{animation:tassel 1.1s ease-in-out}
+ @keyframes tassel{0%,100%{transform:rotate(0)}24%{transform:rotate(19deg)}54%{transform:rotate(-12deg)}78%{transform:rotate(5deg)}}
+}
+#wenyi-launch:active .yi-charm{transform:scale(.96)}
+@media(max-width:959px){
+ #wenyi-launch{
+  --size:54px;top:auto;bottom:calc(14px + env(safe-area-inset-bottom));right:calc(15px + env(safe-area-inset-right));transform:none
+ }
+ .yi-charm{height:var(--size);border-radius:50%;gap:1px}
+ .yi-charm::before{border-radius:50%}
+ .yi-charm .yi-seal{width:20px}
+ .yi-charm .yi-seal circle,.yi-charm .yi-tassel{display:none}
+ .yi-label,.yi-label:lang(en){writing-mode:horizontal-tb;font-size:13px;letter-spacing:.04em;margin-top:-2px}
+ .yi-label:lang(en){font-size:11px;letter-spacing:-.03em}
+ #projects footer{padding-right:calc(64px + env(safe-area-inset-right));padding-bottom:calc(22px + env(safe-area-inset-bottom))}
+}
 @media(prefers-reduced-motion:no-preference){
  .yi-birds{transition:transform 1.7s var(--ease-out)}
  :is(.card.live,.card:focus-visible,.art-slot.playing) .yi-birds{transform:translate(-32px,-23px)}
@@ -692,6 +741,24 @@ dialog .surface,dialog .spread{border-radius:24px}
   </div>
 </section>
 </main>
+<button id="wenyi-launch" type="button" aria-haspopup="dialog" aria-controls="viewer">
+  <span class="yi-charm">
+    <svg class="yi-seal" aria-hidden="true" viewBox="0 0 40 40">
+      <circle cx="20" cy="20" r="18" stroke-width="1" opacity=".8"/>
+      <path d="M9 13H31M9 20H17M23 20H31M9 27H31" stroke-linecap="butt" stroke-width="3.7"/>
+    </svg>
+    <span class="yi-label" data-zh="问卦" data-en="I Ching">问卦</span>
+    <svg class="yi-tassel" aria-hidden="true" viewBox="0 0 32 50">
+      <path d="M16 1v17" stroke="#ac4928" stroke-width="3"/>
+      <circle cx="16" cy="6" r="3.1" stroke="#cf9e50" fill="#ffe1a0"/>
+      <circle cx="16" cy="14" r="5.1" fill="#bb4e34" stroke="#823820" stroke-width="1"/>
+      <circle cx="14.5" cy="12.5" r="1.5" fill="#f9a577" stroke="none"/>
+      <path d="M12 20Q11 35 6 45Q16 49 26 45Q21 35 20 20Z" fill="#b84930" stroke="#963820" stroke-width=".8"/>
+      <path d="M14 24L11 45M17 24L18 45M19 24L22 45" stroke="#ec8450" stroke-width="1.4"/>
+      <path d="M12 21H20" stroke="#daa651" stroke-width="4"/>
+    </svg>
+  </span>
+</button>
 <dialog id="viewer" aria-labelledby="detail-title">
   <div class="veil"></div>
   <div class="reader">
@@ -759,7 +826,7 @@ function link(box,title,href){
 }
 function content(p,full,index){
   const box=node('span','info')
-  const id=node('span','project-id',(label(p,'kind')||tr('项目','Project'))+' '+number(index+1))
+  const id=node('span','project-id',(label(p,'kind')||tr('项目','Project'))+(index===null?'':' '+number(index+1)))
   const title=node(full?'h3':'span','project-title')
   title.append(node('span','project-name',label(p,'title')))
   title.append(node('small','',label(p,'subtitle')))
@@ -838,6 +905,7 @@ function bindCard(card){
 // The viewer uses the same cover at both ends of a measured transition.
 const frame=$('.reader'),spread=$('.spread'),slot=$('.art-slot'),detail=$('#detail'),controls=$('.controls')
 const closeButton=$('#close'),prev=$('#prev-project'),next=$('#next-project')
+const wenyiLaunch=$('#wenyi-launch')
 let current=0,sourceCard=null,closing=false,transitionID=0,drag=null
 const ease='cubic-bezier(.2,.78,.21,1)'
 const play=(el,frames,duration,delay=0,easing=ease)=>{
@@ -846,18 +914,20 @@ const play=(el,frames,duration,delay=0,easing=ease)=>{
 }
 function setProject(i){
   current=i
-  const project=profile.projects[i],n=profile.projects.length
+  // A standalone tool shares the viewer, without joining the carousel.
+  const project=i===null?profile.wenyi:profile.projects[i],n=profile.projects.length
   frame.dataset.skin=skin(project)
   slot.classList.remove('playing')
   slot.replaceChildren(makeCover(project))
   detail.replaceChildren(content(project,true,i))
+  controls.hidden=i===null||n<2
+  spread.scrollTop=0
+  if(i===null)return
   $('#position').textContent=number(i+1)
   $('#total').textContent=number(n)
   $('.track').style.setProperty('--fraction',(i+1)/n)
-  controls.hidden=n<2
   prev.setAttribute('aria-label',tr('上一个项目','Previous project'))
   next.setAttribute('aria-label',tr('下一个项目','Next project'))
-  spread.scrollTop=0
 }
 function travel(from,to){
   const x=from.left+from.width/2-to.left-to.width/2
@@ -878,13 +948,19 @@ function morph(back,done){
   const serial=transitionID
   const a=sourceCard.getBoundingClientRect(), b=frame.getBoundingClientRect()
   const source=sourceCard.querySelector('.cover')
-  const from=source.getBoundingClientRect(), to=slot.getBoundingClientRect()
-  const same=sourceCard===gallery.children[current]&&from.bottom>0&&from.top<innerHeight
+  const from=source?.getBoundingClientRect(), to=slot.getBoundingClientRect()
+  const same=from&&sourceCard===gallery.children[current]&&from.bottom>0&&from.top<innerHeight
   const duration=back?345:490
   const easeInOut='cubic-bezier(.32,0,.12,1)'
   const dir=frames=>back?frames.reverse():frames
   const surface=$('.surface')
   const bg=play($('.veil'),dir([{opacity:0},{opacity:1}]),duration)
+  if(current===null){
+    const origin=desktop.matches?'right 38%':'right bottom'
+    const anim=play(frame,dir([{opacity:0,transform:'scale(.88)',transformOrigin:origin},{opacity:1,transform:'scale(1)',transformOrigin:origin}]),duration)
+    anim.finished.then(()=>{if(serial===transitionID)done()},()=>{})
+    return
+  }
   play(surface,dir([{transform:same?travel(a,b):'scale(.93)',opacity:.02},{transform:'none',opacity:1}]),duration,0,easeInOut)
   play($('.reading'),dir([{opacity:0,transform:'translateY(12px)'},{opacity:1,transform:'none'}]),back?145:280,back?0:185)
   play(closeButton,dir([{opacity:0,transform:'scale(.8)'},{opacity:1,transform:'scale(1)'}]),back?120:240,back?0:220)
@@ -935,7 +1011,7 @@ function closeProject(immediate=false){
   if(!modal.open || (closing&&!immediate))return
   closing=true
   cancelViewAnimations()
-  if(ring.on){
+  if(current!==null&&ring.on){
     centerProject(current,true)
     sourceCard=gallery.children[current]
   }
@@ -950,7 +1026,7 @@ function closeProject(immediate=false){
 }
 function step(direction,offset=0){
   const count=profile.projects.length
-  if(!modal.open||closing||count<2)return
+  if(current===null||!modal.open||closing||count<2)return
   cancelViewAnimations()
   const before=frame.getBoundingClientRect()
   const outgoing=slot.firstElementChild
@@ -970,18 +1046,19 @@ function step(direction,offset=0){
   }
   slot.classList.add('playing')
 }
+wenyiLaunch.onclick=()=>showProject(null,wenyiLaunch)
 closeButton.onclick=()=>closeProject()
 $('.veil').onclick=()=>closeProject()
 modal.oncancel=e=>{e.preventDefault();closeProject()}
 prev.onclick=()=>step(-1)
 next.onclick=()=>step(1)
 modal.onkeydown=e=>{
-  if(e.ctrlKey||e.altKey||e.metaKey)return
+  if(current===null||e.ctrlKey||e.altKey||e.metaKey)return
   const sign=e.key==='ArrowLeft'?-1:e.key==='ArrowRight'?1:0
   if(sign){e.preventDefault();step(sign)}
 }
 spread.addEventListener('pointerdown',e=>{
-  if(e.pointerType!=='touch'||!e.isPrimary||e.target.closest('a,button')||closing||profile.projects.length<2)return
+  if(current===null||e.pointerType!=='touch'||!e.isPrimary||e.target.closest('a,button')||closing||profile.projects.length<2)return
   if(modal.querySelector('.flight,.outgoing'))return
   drag={x:e.clientX,y:e.clientY,id:e.pointerId,t:performance.now(),shift:0}
   spread.setPointerCapture(e.pointerId)
@@ -1468,6 +1545,7 @@ function render(){
   $('.brand').setAttribute('aria-label',displayName+' · '+tr('首页','Home'))
   $('#lang').setAttribute('aria-label',tr('Switch to English','切换至中文'))
   $('#close').setAttribute('aria-label',tr('关闭','Close'))
+  wenyiLaunch.setAttribute('aria-label',tr('问卦 · 打开问易','I Ching · Open Wenyi'))
   $('nav').setAttribute('aria-label',tr('主导航','Main navigation'))
   themeLabel()
   const gh=$('#github')
