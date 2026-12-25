@@ -893,7 +893,6 @@ time{font:13px monospace}
 <div class="deck-head">
 
       <div class="ring-controls" hidden>
-        <span class="tabular ring-count"><b id="ring-pos"></b><span>/</span><span id="ring-total"></span></span>
         <button id="ring-prev" class="disk" aria-label="上一个项目" aria-controls="gallery"><svg aria-hidden="true"><use href="#arrow"/></svg></button>
         <button id="ring-next" class="disk" aria-label="下一个项目" aria-controls="gallery"><svg aria-hidden="true"><use href="#arrow"/></svg></button>
       </div>
@@ -1489,7 +1488,6 @@ function initRing(){
   gallery.setAttribute('aria-label',tr('环形项目展示，按左右方向键切换','Project carousel. Use left or right arrow keys.'))
   $('#ring-prev').setAttribute('aria-label',tr('上一个项目','Previous project'))
   $('#ring-next').setAttribute('aria-label',tr('下一个项目','Next project'))
-  $('#ring-total').textContent=number(ring.n)
   ring.pos=ring.target=wrapRing(previous)
   for(const card of gallery.children){
     card.hidden=true
@@ -1545,7 +1543,6 @@ function drawRing(){
   ring.visible=keep
   if(selected!==ring.index){
     ring.index=selected
-    $('#ring-pos').textContent=number(selected+1)
     if(focusInTrack&&!ring.drag&&!modal.open)gallery.children[selected].focus({preventScroll:true})
   }
 }
