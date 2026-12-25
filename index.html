@@ -16,8 +16,6 @@ const profile = {
   handle: "hahasakura",
   github: "https://github.com/hahasakura",
   email: "",
-  intro: "在深圳做全栈开发，网上也叫「一只猫」。\n最近在想，怎样让 AI 改过的代码更容易审阅。",
-  introEn: "I build web apps in Shenzhen. I’ve been thinking about how to make AI edits easier to review.",
   about: "我叫 hahasakura，在深圳做全栈开发，最近对 AI 工具的交互设计很感兴趣。",
   aboutEn: "I go by hahasakura on GitHub. My Chinese nickname, 一只猫, means “a cat.”",
   focus: "我喜欢从日常使用工具时遇到的小问题里找灵感。比如，假设 AI 改了十处代码，我只想保留其中三处，能不能像审阅代码那样逐条勾选？这就是 Review 的由来。",
@@ -852,7 +850,7 @@ time{font:13px monospace}
 <main>
 <section class="lead">
 <div><h1 id="intro-title">hahasakura</h1>
-<p id="intro"></p></div><svg class="nap" viewBox="0 0 300 170" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+</div><svg class="nap" viewBox="0 0 300 170" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
 <g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2">
 <path d="M6 143l284-1m-249 6h62m68 2h65" opacity=".55" stroke-width="1.1"/>
 <g stroke="#392e27">
@@ -1679,7 +1677,6 @@ function render(){
   $('#about-title').textContent=tr(profile.nickname||displayName,displayName)
   $('.brand .name').textContent=tr('一只猫','A Cat')
   $('#intro-title').textContent=displayName
-  $('#intro').textContent=label(profile,'intro')
   $('#lang span').textContent=tr('EN','中')
   $('.brand').setAttribute('aria-label',displayName+' · '+tr('首页','Home'))
   $('#lang').setAttribute('aria-label',tr('Switch to English','切换至中文'))
