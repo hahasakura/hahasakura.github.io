@@ -110,7 +110,8 @@ transition:transform .14s,box-shadow .15s}
  body{position:relative}
 }
 @media(max-width:540px){
- nav{gap:18px;font-size:14px}
+ nav{gap:clamp(8px,3vw,16px);font-size:14px}
+ .logo b{display:none}
  .logo b{display:none}
  .tools{gap:12px;padding-left:15px}
  .logo svg{width:30px}
