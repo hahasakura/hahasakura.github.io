@@ -1,6 +1,6 @@
 # [hahasakura 的个人主页](https://hahasakura.github.io/)
 
-我在深圳做全栈开发。这里记录了我对 AI 工具交互的几个想法。
+我在深圳做全栈开发。这里展示我参与开发和改编的公开项目。
 
 ![个人主页与项目卡片](./preview.jpg)
 
@@ -10,12 +10,12 @@
 
 [本站命语版本](https://github.com/hahasakura/mingyu) 基于 [Brhiza/mingyu](https://github.com/Brhiza/mingyu) 改编。可在浏览器里起卦和排盘，复制提示词交给常用的 AI 助手。站内 AI 对话需要自行配置模型。
 
-## 项目构想
+## 项目
 
-- **Trace** 让文档问答中的每句话都能定位到原文段落。
-- **Review** 在 AI 改写文件前，逐条决定要保留哪些修改。
-- **Frames** 生成分镜时只重试失败的画面，保留其他帧及其顺序。
+- [HH Framework](https://github.com/hahasakura/hh_framework) · 统一身份、权限与应用服务 · [访问网站](https://hahasakura.github.io/hh-framework/)
+- [hahaRag](https://github.com/hahasakura/haharag) · 让回答可追溯到原文
+- [命语](https://github.com/hahasakura/mingyu) · 铜钱起卦与六爻排盘 · [访问网站](https://hahasakura.github.io/mingyu/)
 
 ## 本地查看
 
-下载并打开 [index.html](./index.html) 即可。主页插画、样式和脚本内嵌在文件中，支持中英文、明暗主题、键盘方向键和触屏滑动。访问独立的命语应用需要联网。
+克隆仓库后打开 index.html 查看个人主页，打开 hh-framework/index.html 查看 HH Framework 官网。

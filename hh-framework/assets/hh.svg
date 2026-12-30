@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 60 34">
+  <defs>
+    <linearGradient id="blue" x1="0" y1="0" x2=".9" y2=".7">
+      <stop stop-color="#448aff"/><stop offset="1" stop-color="#1649ed"/>
+    </linearGradient>
+  </defs>
+  <path fill="url(#blue)" transform="translate(7 1) skewX(-12)" d="M0 0h9v11h8V0h9v32h-9V20H9v12H0z M28 0h9v11h8V0h9v32h-9V20h-8v12h-9z"/>
+</svg>
